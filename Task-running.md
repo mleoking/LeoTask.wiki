@@ -43,7 +43,7 @@ Finished 12/12 Tasks in 0.12968333333333334 Minutes.
 
 #Interruption recovery
 
-To recover from interruption, one simply needs to rename the latest checkpoint file to ``check.ckp'' and start running the tasks either from a program or from the command line. The output when recovering from ``rolldice_0419@1601_check.8.ckp'' (i.e. rename it to ``check.ckp'') is shown below:
+To recover from interruption, one simply needs to rename the latest checkpoint file to _check.ckp_ and start running the tasks either from a program or from the command line. The output when recovering from _rolldice_0419@1601_check.8.ckp_ (i.e. rename it to _check.ckp_) is shown below:
 
 ```
 Loading checkpoint: check.ckp ...
@@ -66,4 +66,4 @@ Log statistic data Elapsed Time: 0.05025 Minutes.
 Finished 12/12 Tasks in 0.1125 Minutes.
 ```
 
-There is a ``*'' for task 5, 6 and 7 indicating that they were running (not finished yet) when the interruption happened and thus are restarted. **Note:** please delete the check point file ``check.ckp'' after finishing the tasks, otherwise LeoTask will always read and recover from that check point. 
+There is a _*_ for task 5, 6 and 7 indicating that they were running (not finished yet) when the interruption happened and thus are restarted. **Note:** please delete the check point file _check.ckp_ after finishing the tasks, otherwise LeoTask will always read and recover from that check point. 
