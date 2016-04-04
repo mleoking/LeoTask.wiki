@@ -1,0 +1,29 @@
+A configuration file is used to specify the tasks to be conducted. The configuration file is written in the Extensible Markup Language (XML). Below is an example configuration for RollDice:
+
+```xml
+<Tasks>
+  <name val="rolldice"/><usage val="0.9"/><nRepeats val="2000"/><checkInterval val="4"/>
+  <variables class="org.leores.task.app.RollDice">    
+    <nSide val="2;4;6"/>
+    <nDice val="2:1:5"/>
+  </variables>
+  <statistics>
+    <members>
+      <i><info val="Fig1%pltm+@afterRept@"/>
+          <valVar val="sum;#$sum$/$nDice$#"/><parVars val="nSide;nDice"/></i>
+      <i><info val="Fig2%plt+@afterRept@"/><valVar val="sum"/><parVars val="nSide"/></i>
+      <i><info val="Fig3%plt+@afterRept@"/><valVar val="sum"/><parVars val="nDice"/></i> 
+    </members>
+  </statistics>
+</Tasks>
+\end{lstlisting}
+}
+```
+
+The configuration has three sections. The first section includes the values for the parameters of the framework. The example configuration entitles (_name_) the tasks ``rolldice'', allocates (_usage_) 90% CPU cores to run the tasks, sets each task to repeat (_nRepeats_) 2000 times, and set checkpoint files (_checkInterval_) to be saved very 4 tasks.
+
+The second section is the _variables_ block, setting up the parameters of the task. The values of each task parameter can be configured using the expressions in \reftab{tab-valexp_. In the example, the task is set to be _org.leores.task.app.RollDice_. The values of RollDice's two parameters are provided. _nSide_ has 3 values: 2, 4, and 6. _nDice_ has 4 values:2, 3, 4, and 5. There are 12 ($=3\times4$) combinations of parameter values in this configuration. 12 tasks each with a different combination of parameter values will be conducted in parallel. Checkpoint files will be saved when the 4th, 8th, and 12th task starts.
+
+The third section is the _statistics_ block, describing how and when the task results are aggregated. Each _statistic_ (result) has three parameters: _info_, _valVar_, and _parVars_. Parameter _info_ includes the time point(s) relevant to the statistic. There are 6 default time points shown in \reffig{fig-flow_ to decide when the statistic is collected.  All statistics will be saved in a Comma Separated Values (CSV) file by default. There are some optional special time points, shown in \reftab{tab-sptime_, to set additional output of the statistics. Each time point ends with ``@''. Parameter _valVar_ and _parVars_ together decide how the results are aggregated. For example, a statistic with _valVar=y_ and _parVars=x_ analyse _y_ conditioned on _x_. _valVar_ and _parVars_ can include 1) the variables of the task class (e.g. RollDice), and 2) evaluation expressions shown in \reftab{tab-evalexp_.
+
+In the example, there are 3 statistics. They respectively analyse: 1) _sum_ and _\#\$sum\$/\$nDice\$\#_ (average outcome of a roll of a dice) conditioned on (_nSide_, _nDice_) pair after each repeat of a task; 2) _sum_ conditioned on _nSide_ after each repeat of a task; and 3) _sum_ conditioned on _nDice_ after each repeat of a task.
