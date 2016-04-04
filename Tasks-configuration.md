@@ -49,6 +49,15 @@ Name | Description
 %print+ | Print the statistic on the screen.
 %printm+ | Same as %print but print multiple variables together when _valVar_ includes more than one variable.
 
-All statistics will be saved in a Comma Separated Values (CSV) file by default. Parameter _valVar_ and _parVars_ together decide how the results are aggregated. For example, a statistic with _valVar=y_ and _parVars=x_ analyse _y_ conditioned on _x_. _valVar_ and _parVars_ can include 1) the variables of the task class (e.g. RollDice), and 2) evaluation expressions shown in \reftab{tab-evalexp_.
+All statistics will be saved in a Comma Separated Values (CSV) file by default. Parameter _valVar_ and _parVars_ together decide how the results are aggregated. For example, a statistic with _valVar=y_ and _parVars=x_ analyse _y_ conditioned on _x_. _valVar_ and _parVars_ can include 1) the variables of the task class (e.g. RollDice), and 2) evaluation expressions shown in **Table 3**.
+
+**Table 3**. Evaluation expressions.
+
+Expression | Usage
+---------- | -----
+Variable | $variable$
+Function | $function(parameter list)$
+Calculation | #mathematical expression# The mathematical expression supports 1) mathematical operators +,-,*,/,%,^; 2) boolean operators ==,!=,<>,<,<=,>,>=,&&,||; and 3) functions NOT(exp), RANDOM(), MIN(e1, e2), MAX(e1, e2), ABS(exp), ROUND(exp, precision), LOG(exp), SQRT(exp), SIN(exp), COS(exp), TAN(exp), SINH(exp), COSH(exp), TANH(exp), RAD(exp), DEG(exp). 
+Nested | Put variable and functions in calculation. For example: #$v1$+$f1(100)$#
 
 In the example, there are 3 statistics. They respectively analyse: 1) _sum_ and _#$sum$/$nDice$#_ (average outcome of a roll of a dice) conditioned on (_nSide_, _nDice_) pair after each repeat of a task; 2) _sum_ conditioned on _nSide_ after each repeat of a task; and 3) _sum_ conditioned on _nDice_ after each repeat of a task.
