@@ -1,6 +1,6 @@
 #Comma Separated Values (CSV) files
 
-The analysed results are by default saved into a plain text based Comma Separated Values (CSV) file. The file presents results in both detailed format and compact format. The detailed format (**Table 1** and **Table 2**) includes all values, and their Max, Min, Average, and Standard Deviation (uncorrected); while the compact format (**Table 3**) only shows the average values. 
+The analysed results are by default saved into a plain text based Comma Separated Values (CSV) file. The file presents results in both detailed format and compact format. The detailed format (**Table 1** and **Table 2**) includes all values, and their Max, Min, Average, and Standard Deviation (uncorrected). 
 
 **Table 1**. Detailed statistics for _sum_ conditioned on (_nSide_, _nDice_) pair. 
 The results are collected after each repeat of a task. There are 2000 values of _sum_ for each pair of (_nSide_, _nDice_); they correspond to the value of _sum_ in each repeat of a task. 
@@ -29,6 +29,7 @@ nDice | Max | Min | Std | Avg | N | Vals
 4 | 23 | 4 | 4.061476 | 10.009 | 6000 | [6,6,...,7]
 5 | 29 | 5 | 4.922376 | 12.47033 | 6000 | [8,7,...,9]
 
+The compact format (**Table 3**) only shows the average values. 
 
 **Table 3**. Statistic results in the compact format showing only the average.
 
