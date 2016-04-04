@@ -41,6 +41,7 @@ The third section is the _statistics_ block, describing how and when the task re
 There are some optional special time points, shown in **Table 2**, to set additional output of the statistics. Each time point ends with ``@''.
 
 **Table 2**. Special time points
+
 Name | Description
 ---- | -----------
 %plt+ | Output the statistic as Gnuplot figure script.
