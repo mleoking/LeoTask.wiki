@@ -6,7 +6,7 @@ The analysed results are by default saved into a plain text based Comma Separate
 The results are collected after each repeat of a task. There are 2000 values of _sum_ for each pair of (_nSide_, _nDice_); they correspond to the value of _sum_ in each repeat of a task. 
 
 nSide | nDice | Max | Min | Std | Avg | N | Vals
------ | ----- | --- | --- | --- | --- | - | ----
+----- | ----- | --- | --- | --- | --- | --- | ----
 2 | 2 | 4 | 2 | 0.708462 | 3.009 | 2000 | [3,3,...,4]
 2 | 3 | 6 | 3 | 0.873496 | 4.502 | 2000 | [5,5,...,3]
 2 | 4 | 8 | 4 | 0.993969 | 6.005 | 2000 | [6,7,...,6]
@@ -20,11 +20,10 @@ nSide | nDice | Max | Min | Std | Avg | N | Vals
 6 | 4 | 23 | 4 | 3.400648 | 14.0095 | 2000 | [15,14,...,17]
 6 | 5 | 29 | 5 | 3.909699 | 17.4525 | 2000 | [19,17,...,20]
 
-
 **Table 2**. Detailed statistics for _sum_ conditioned on _nDice_. The results are collected after each repeat of a task. The _sum_ of tasks with a same _nDice_ value but different _nSide_ values are aggregated. There are 3 different _nSide_ values (2,4,6) and each task is repeated 2000 times. So that there are in total 6000=3x2000 values of _sum_ collected for each _nDice_ value.
 
 nDice | Max | Min | Std | Avg | N | Vals
------ | --- | --- | --- | --- | - | ----
+----- | --- | --- | --- | --- | --- | ----
 2 | 12 | 2 | 2.369714 | 5.011 | 6000 | [6,9,...,10]
 3 | 18 | 3 | 3.239444 | 7.498667 | 6000 | [9,9,...,4]
 4 | 23 | 4 | 4.061476 | 10.009 | 6000 | [6,6,...,7]
@@ -35,7 +34,7 @@ nDice | Max | Min | Std | Avg | N | Vals
 
 nSide | nDice | sum | #$sum$/$nDice$#
 ----- | ----- | --- | ---------------
-2 | 2 | 3.009 | [1.5045]
+2 | 2 | 3.009 | 1.5045
 2 | 3 | 4.502 | 1.500667
 2 | 4 | 6.005 | 1.50125
 2 | 5 | 7.488 | 1.4976
