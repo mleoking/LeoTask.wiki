@@ -46,9 +46,9 @@ Name | Description
 ---- | -----------
 %plt+ | Output the statistic as Gnuplot figure script.
 %pltm+ | Same as %plt+ but draw multiple variables in one figure when _valVar_ includes more than one variable.
-print+ | Print the statistic on the screen.
-printm+ | Same as %print but print multiple variables together when _valVar_ includes more than one variable.
+%print+ | Print the statistic on the screen.
+%printm+ | Same as %print but print multiple variables together when _valVar_ includes more than one variable.
 
 All statistics will be saved in a Comma Separated Values (CSV) file by default. Parameter _valVar_ and _parVars_ together decide how the results are aggregated. For example, a statistic with _valVar=y_ and _parVars=x_ analyse _y_ conditioned on _x_. _valVar_ and _parVars_ can include 1) the variables of the task class (e.g. RollDice), and 2) evaluation expressions shown in \reftab{tab-evalexp_.
 
-In the example, there are 3 statistics. They respectively analyse: 1) _sum_ and _\#\$sum\$/\$nDice\$\#_ (average outcome of a roll of a dice) conditioned on (_nSide_, _nDice_) pair after each repeat of a task; 2) _sum_ conditioned on _nSide_ after each repeat of a task; and 3) _sum_ conditioned on _nDice_ after each repeat of a task.
+In the example, there are 3 statistics. They respectively analyse: 1) _sum_ and _#$sum$/$nDice$#_ (average outcome of a roll of a dice) conditioned on (_nSide_, _nDice_) pair after each repeat of a task; 2) _sum_ conditioned on _nSide_ after each repeat of a task; and 3) _sum_ conditioned on _nDice_ after each repeat of a task.
