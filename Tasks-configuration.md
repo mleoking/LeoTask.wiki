@@ -16,13 +16,21 @@ A configuration file is used to specify the tasks to be conducted. The configura
     </members>
   </statistics>
 </Tasks>
-\end{lstlisting}
-}
 ```
 
 The configuration has three sections. The first section includes the values for the parameters of the framework. The example configuration entitles (_name_) the tasks ``rolldice'', allocates (_usage_) 90% CPU cores to run the tasks, sets each task to repeat (_nRepeats_) 2000 times, and set checkpoint files (_checkInterval_) to be saved very 4 tasks.
 
-The second section is the _variables_ block, setting up the parameters of the task. The values of each task parameter can be configured using the expressions in \reftab{tab-valexp_. In the example, the task is set to be _org.leores.task.app.RollDice_. The values of RollDice's two parameters are provided. _nSide_ has 3 values: 2, 4, and 6. _nDice_ has 4 values:2, 3, 4, and 5. There are 12=3x4 combinations of parameter values in this configuration. 12 tasks each with a different combination of parameter values will be conducted in parallel. Checkpoint files will be saved when the 4th, 8th, and 12th task starts.
+The second section is the _variables_ block, setting up the parameters of the task. The values of each task parameter can be configured using the expressions in **Table 1.**. In the example, the task is set to be _org.leores.task.app.RollDice_. The values of RollDice's two parameters are provided. _nSide_ has 3 values: 2, 4, and 6. _nDice_ has 4 values:2, 3, 4, and 5. There are 12=3x4 combinations of parameter values in this configuration. 12 tasks each with a different combination of parameter values will be conducted in parallel. Checkpoint files will be saved when the 4th, 8th, and 12th task starts.
+
+**Table 1.** Value expressions.
+
+Expression | Usage | Example
+---------- | ----- | -------
+Enumerated values | value1;value2;...  | 1;2;3;4 = [1, 2, 3, 4]
+Repeated values | value@times  | 2@3 = [2, 2, 2]
+Stepped values | from:step:to  | 1:0.5:3 = [1, 1.5, 2, 2.5, 3]
+Nested expressions | Use repeated and stepped expressions within enumerated expressions | 0:1:3;5@2;4;8 = [0, 1, 2, 3, 5, 5, 4, 8]
+Value blocks | block1}block2}... content in each block will NOT be expanded! | 0:1:3}5@2}4}8 = [0:1:3, 5@2, 4, 8]  
 
 The third section is the _statistics_ block, describing how and when the task results are aggregated. Each _statistic_ (result) has three parameters: _info_, _valVar_, and _parVars_. Parameter _info_ includes the time point(s) relevant to the statistic. There are 6 default time points shown in **Fig. 1** to decide when the statistic is collected. There are 6 default built-in time points for result collection: 1) _beforeTask_: before the start of a task, 2) _beforeRept_: before starting a repeated run of a task, 3) _beforeStep_: before starting a step in a run, 4) _afterStep_: after finishing a step in a run, 5) _afterRept_: after finishing a repeated run of a task, 6) _afterTask_: after finishing a task.
 
