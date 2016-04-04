@@ -2,4 +2,4 @@ Every application should extend the Task class and implement the application by 
 
 ![](figures/fig-method-flow.png)
 
-<img src="figures/fig-method-flow.png" width="200" height="200" />
+<img src="figures/fig-method-flow.png" width="400"/>
